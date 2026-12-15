@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3226 万亿倍的时间差｜数学职业小组课题研究</title>
+  <meta name="description" content="六位纯数字与十二位混合密码，在 ZipCrypto 纯枚举下相差多少倍？一份图文式安全计算报告。">
+  <meta name="theme-color" content="#191919">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var saved = localStorage.getItem('math-report-lang');
+        if (saved === 'zh' || saved === 'en') {
+          d.dataset.lang = saved;
+          d.lang = saved === 'zh' ? 'zh-CN' : 'en';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    window.setTimeout(function () {
+      if (document.documentElement.classList.contains('reveal-ready')) return;
+      document.querySelectorAll('[data-reveal]').forEach(function (el) {
+        el.classList.add('is-in');
+      });
+    }, 2400);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">
+    <span class="zh">跳到正文</span>
+    <span class="en">Skip to content</span>
+  </a>
+
+  <header class="hero" id="top">
+    <div class="wrap hero__bar">
+      <a class="brand" href="#top">
+        <span class="zh">数学职业小组<em>课题研究</em></span>
+        <span class="en">Mathematics Group<em>Research project</em></span>
+      </a>
+      <div class="hero__right">
+        <nav class="nav" data-aria-zh="章节导航" data-aria-en="Sections">
+          <a href="#intro"><span class="zh">开场</span><span class="en">Opening</span></a>
+          <a href="#math"><span class="zh">计算</span><span class="en">The math</span></a>
+          <a href="#experiment"><span class="zh">实验</span><span class="en">Experiment</span></a>
+          <a href="#limits"><span class="zh">结论</span><span class="en">The limit</span></a>
+        </nav>
+        <div class="lang" role="group" data-aria-zh="语言" data-aria-en="Language">
+          <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <figure class="band-key" aria-hidden="true">
+      <div class="wrap band-key__inner">
+        <div class="ks ks--a">
+          <span class="ks__num">10⁶</span>
+          <span class="ks__label">
+            <span class="zh">A 组 · 六位纯数字</span>
+            <span class="en">Group A · six digits</span>
+          </span>
+        </div>
+        <div class="ks__bridge">
+          <span class="ks__arrow">→</span>
+          <span>
+            <span class="zh">键空间</span>
+            <span class="en">keyspace</span>
+          </span>
+        </div>
+        <div class="ks ks--b">
+          <span class="ks__num">62¹²</span>
+          <span class="ks__label">
+            <span class="zh">B 组 · 十二位混合</span>
+            <span class="en">Group B · twelve mixed</span>
+          </span>
+        </div>
+      </div>
+    </figure>
+
+    <div class="wrap hero__bottom">
+      <h1 class="hero__title">
+        <span class="zh lang-block">
+          <span class="line"><span data-line style="--i:0">3226万亿倍</span></span>
+          <span class="line"><span data-line style="--i:1">的时间差</span></span>
+        </span>
+        <span class="en lang-block">
+          <span class="line"><span data-line style="--i:0">3.226 quadrillion</span></span>
+          <span class="line"><span data-line style="--i:1">times over</span></span>
+        </span>
+      </h1>
+      <div class="hero__aside">
+        <p class="hero__series">
+          <span class="zh">数学职业小组课题研究</span>
+          <span class="en">Mathematics Group research project</span>
+        </p>
+        <p class="hero__stand">
+          <span class="zh">六位数字与十二位混合密码，纯枚举相差 3.226×10¹⁵ 倍。两份 Agent 实测报告算清这个数字，也说明真实系统为何不靠它。</span>
+          <span class="en">Six digits against twelve mixed characters: under pure ZipCrypto enumeration the gap is 3.226×10¹⁵ times. Two AI agent runs test the number, and show why real systems do not depend on it.</span>
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#experiment">
+            <span class="zh">看实验</span>
+            <span class="en">See the experiment</span>
+          </a>
+          <a class="textlink" href="#math">
+            <span class="zh">先读计算</span>
+            <span class="en">Start with the math</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band--blue intro" id="intro" data-aria-zh="开场" data-aria-en="Opening">
+      <div class="wrap">
+        <div class="split">
+          <div class="copy">
+            <h2 class="head" data-reveal>
+              <span class="zh lang-block">两把锁，同时开始计时</span>
+              <span class="en lang-block">Two locks, one clock</span>
+            </h2>
+            <p class="lead" data-reveal style="--rd: 70ms">
+              <span class="zh">2026 年 12 月 14 日，凌晨 4 点 52 分。两个 AI Agent 同时收到一个压缩包：左边是 group-A-6digit.zip，右边是 group-B-12char.zip。两个包里是同一段 99,862,597 字节的视频、同一种 ZipCrypto 容器、同一个 CRC32；只有密码不同。</span>
+              <span class="en">At 04:52 on 14 December 2026, two AI agents each received an archive: group-A-6digit.zip on the left, group-B-12char.zip on the right. Both hold the same 99,862,597-byte video, the same ZipCrypto container and the same CRC32. Only the password differs.</span>
+            </p>
+            <p class="body" data-reveal style="--rd: 130ms">
+              <span class="zh">六位纯数字，对比十二位混合密码。问题不是“哪个看起来更强”，而是三个能被计算的问题：理论空间有多大，实测要多久，以及真实系统会不会给攻击者这么多尝试。</span>
+              <span class="en">Six digits against a twelve-character mixed password. The question is not which one looks stronger. It is three questions that can be counted: how large the space is, how long a run actually takes, and whether a real system would ever allow that many attempts.</span>
+            </p>
+          </div>
+          <div class="art art-word art-word--yellow intro__art" aria-hidden="true" data-reveal="side" style="--rd: 120ms">
+            <span class="zh">猜</span>
+            <span class="en">guess</span>
+          </div>
+        </div>
+      </div>
+      <div class="ticker" aria-hidden="true">
+        <div class="wrap">
+          <div class="ticker__inner">
+            <div class="ticker__row">
+              <div class="ticker__track" data-ticker="digits"></div>
+            </div>
+            <div class="ticker__row ticker__row--mixed">
+              <div class="ticker__track" data-ticker="mixed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--red math" id="math" data-aria-zh="计算" data-aria-en="The math">
+      <div class="wrap">
+        <div class="split">
+          <div class="copy">
+            <h2 class="head" data-reveal>
+              <span class="zh lang-block">把猜测换算成时间</span>
+              <span class="en lang-block">Turn guesses into time</span>
+            </h2>
+            <p class="lead" data-reveal style="--rd: 70ms">
+              <span class="zh">键空间回答“有多少种”，速度回答“每秒能试多少次”，两者相除才是时间。</span>
+              <span class="en">The keyspace says how many; the speed says how many per second. Only their quotient is time.</span>
+            </p>
+            <ol class="steps">
+              <li class="step" data-reveal="side" style="--rd: 120ms">
+                <h3>
+                  <span class="zh lang-block">先把空间数出来</span>
+                  <span class="en lang-block">Count the space first</span>
+                </h3>
+                <div class="step__body">
+                  <div class="equations">
+                    <span class="eqline">N_A = 10⁶ = 1,000,000</span>
+                    <span class="eqline">N_B = 62¹² = 3,226,266,762,397,899,821,056 ≈ 3.226 × 10²¹</span>
+                  </div>
+                  <p>
+                    <span class="zh">长度为 n、每位有 k 种选择时，键空间是 kⁿ。取以 2 为底的对数：A 约 19.9 bit，B 约 71.45 bit；每多 1 bit，空间翻一倍。B 按题目给定的 62 个字符计算；实验里实际密码的组成，后面再算。</span>
+                    <span class="en">With length n and k choices per position, the keyspace is kⁿ. In bits, A is about 19.9 and B about 71.45. Every extra bit doubles the space. B is counted over the 62-character alphabet the brief specifies; what the password actually used is a separate finding.</span>
+                  </p>
+                </div>
+              </li>
+              <li class="step" data-reveal="side" style="--rd: 180ms">
+                <h3>
+                  <span class="zh lang-block">再除以速度</span>
+                  <span class="en lang-block">Then divide by speed</span>
+                </h3>
+                <div class="step__body">
+                  <div class="equations">
+                    <span class="eqline">v = 2.51 × 10⁷ /s</span>
+                    <span class="eqline">T = N ÷ v</span>
+                    <span class="eqline">T_A = 10⁶ ÷ (2.51 × 10⁷)&nbsp;s ≈ 0.040&nbsp;s</span>
+                    <span class="eqline">T_B = 62¹² ÷ (2.51 × 10⁷)&nbsp;s ≈ 1.285 × 10¹⁴&nbsp;s ≈ 4.07 × 10⁶&nbsp;yr</span>
+                  </div>
+                  <p>
+                    <span class="zh">B 组报告的持续猜测速度是每秒 2510 万次（4 线程，含完整校验）。A 也按同一速率换算，倍率只反映键空间，不掺机器差异。1 年按 365.2425 天计。以上是最坏情况；密码等概率随机时，平均只要试一半。</span>
+                    <span class="en">Group B's report measured a sustained 25.1 million guesses per second on four threads with full verification. Group A is converted at the same rate so the ratio reflects the keyspace alone. A year is 365.2425 days. These are worst cases; an evenly random password sits at half the space on average.</span>
+                  </p>
+                </div>
+              </li>
+              <li class="step" data-reveal="side" style="--rd: 240ms">
+                <h3>
+                  <span class="zh lang-block">最后，速度被约掉</span>
+                  <span class="en lang-block">Finally, cancel the speed</span>
+                </h3>
+                <div class="step__body">
+                  <div class="equations">
+                    <span class="eqline eq-result">T_B ÷ T_A = N_B ÷ N_A = 62¹² ÷ 10⁶ ≈ 3.226 × 10¹⁵</span>
+                  </div>
+                  <p>
+                    <span class="zh">机器更快，两边时间一起缩小，倍率不变。这是“纯枚举的时间差”最干净的答案，不依赖某台机器，也不依赖这次抽到的具体密码。</span>
+                    <span class="en">A faster machine shrinks both times together; the ratio does not move. This is the cleanest answer to the pure-enumeration gap: it depends on neither the machine nor the password drawn for this run.</span>
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="art math__art" data-reveal="side" style="--rd: 140ms">
+            <div class="magnitude" role="img" data-aria-zh="对数刻度：A 的键空间为 10 的 6 次方，B 为约 3.226 乘 10 的 21 次方，相差约 15.45 个数量级。" data-aria-en="Logarithmic scale: A's keyspace is 10 to the 6th, B's is about 3.226 times 10 to the 21st, a gap of about 15.45 orders of magnitude.">
+              <div class="magnitude__row">
+                <span class="magnitude__tag">A</span>
+                <span class="magnitude__track"><span class="magnitude__fill magnitude__fill--a" style="--bar: 27.9%"></span></span>
+                <span class="magnitude__value">10⁶</span>
+              </div>
+              <div class="magnitude__row">
+                <span class="magnitude__tag">B</span>
+                <span class="magnitude__track"><span class="magnitude__fill magnitude__fill--b" style="--bar: 100%"></span></span>
+                <span class="magnitude__value">3.226 × 10²¹</span>
+              </div>
+              <p class="magnitude__caption">
+                <span class="zh">键空间的对数刻度（以 10 为底）。A 为 6，B 约 21.51；相差约 15.45 个数量级。</span>
+                <span class="en">Keyspace on a log₁₀ scale. A is 6, B about 21.51; a gap of roughly 15.45 orders of magnitude.</span>
+              </p>
+            </div>
+            <div class="math__ratio-wrap">
+              <p class="math__ratio">3.226 × 10¹⁵</p>
+              <p class="math__ratio-note">
+                <span class="zh">62¹² ÷ 10⁶，同一个速度下</span>
+                <span class="en">62¹² ÷ 10⁶, at one common speed</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="noteband" data-reveal style="--rd: 120ms">
+          <div class="note">
+            <h3>
+              <span class="zh">平均不是最坏</span>
+              <span class="en">Average is half</span>
+            </h3>
+            <p>
+              <span class="zh">若密码等概率落在空间里，平均命中位置是 N/2：B 约 2.04×10⁶ 年，A 约 0.020 秒。A 实验里 676767 排在第 676,768 位（67.7%），与均匀随机并不冲突。</span>
+              <span class="en">If the password is uniform over the space, the average hit sits at N/2: about 2.04×10⁶ years for B and 0.020 s for A. In the experiment, 676767 sat at position 676,768 (67.7%), which is unremarkable for a random draw.</span>
+            </p>
+          </div>
+          <div class="note">
+            <h3>
+              <span class="zh">1/256 只是过滤器</span>
+              <span class="en">One byte is only a filter</span>
+            </h3>
+            <p>
+              <span class="zh">ZipCrypto 解密 12 字节头后，只用最后 1 个字节与 CRC 高字节比较；约每 256 个候选就有一个假阳性。10⁶ 个候选里约有 3,906 个要通过后续解压和 CRC32 才能排除。1/256 不等于通过。</span>
+              <span class="en">After decrypting the 12-byte ZipCrypto header, only its last byte is compared with the high byte of the CRC; about one candidate in 256 is a false positive. Of 10⁶ candidates, roughly 3,906 must be rejected by decompression and CRC32. One byte is not a pass.</span>
+            </p>
+          </div>
+          <div class="note">
+            <h3>
+              <span class="zh">如果只算小写字母与数字</span>
+              <span class="en">If only lowercase and digits</span>
+            </h3>
+            <p>
+              <span class="zh">若 B 的字符集是 36 个字符，N_B = 36¹² = 4.738×10¹⁸，倍率变成 4.74×10¹²，纯枚举仍需约 5,980 年。它比 62 字符模型小 681 倍，却仍不现实。本报告与 B 组报告采用题目的 62 字符上界，所以主答案取 3.226×10¹⁵。</span>
+              <span class="en">If Group B's alphabet were only the 36 lowercase letters and digits actually used, N_B = 36¹² = 4.738×10¹⁸ and the ratio becomes 4.74×10¹². Pure enumeration would still take about 5,980 years. That is 681 times smaller than the 62-symbol model, and still out of reach. This report follows the brief and Group B's 62-character upper bound, hence 3.226×10¹⁵.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--paper exp" id="experiment" data-aria-zh="实验" data-aria-en="Experiment">
+      <div class="wrap">
+        <div class="split exp__opener">
+          <div class="copy">
+            <h2 class="head" data-reveal>
+              <span class="zh lang-block">让两个 Agent 各开一把锁</span>
+              <span class="en lang-block">Two agents, two locked archives</span>
+            </h2>
+            <p class="lead" data-reveal style="--rd: 70ms">
+              <span class="zh">两个 AI Agent 各自处理一个 ZIP。对照条件写得很干净：同一段 99,862,597 字节的视频、同一种 ZipCrypto 格式、同一个 CRC32；只有密码不同。</span>
+              <span class="en">Two AI agents took one ZIP each. The controlled conditions are clean: the same 99,862,597-byte video, the same ZipCrypto format, the same CRC32. Only the password differs.</span>
+            </p>
+          </div>
+          <div class="art art-time" aria-hidden="true" data-reveal="side" style="--rd: 120ms">04:52</div>
+        </div>
+
+        <figure class="shot" data-reveal>
+          <img src="assets/img/start.png" width="1918" height="958" loading="eager" decoding="async"
+               alt="AI Agent 工作界面截图：左侧 group-A-6digit.zip 与右侧 group-B-12char.zip 同时开始运行，底部时间戳为 04:52:35 与 04:52:36。"
+               data-alt-zh="AI Agent 工作界面截图：左侧 group-A-6digit.zip 与右侧 group-B-12char.zip 同时开始运行，底部时间戳为 04:52:35 与 04:52:36。"
+               data-alt-en="Screenshot of the AI agent interface: group-A-6digit.zip on the left and group-B-12char.zip on the right both start running, with timestamps 04:52:35 and 04:52:36.">
+          <figcaption class="caption">
+            <span class="zh">04:52:35 / 04:52:36，两组对话同时开始；左为 group-A-6digit.zip，右为 group-B-12char.zip。截图为 Agent 工作界面，之后所用截图均来自同一组对话。</span>
+            <span class="en">04:52:35 / 04:52:36: both sessions start, group-A-6digit.zip on the left and group-B-12char.zip on the right. The screenshots are the agents' own interfaces; later shots come from the same sessions.</span>
+          </figcaption>
+        </figure>
+
+        <div class="race">
+          <article class="race__col race__col--a">
+            <div class="race__top" data-reveal="side" style="--rd: 40ms">
+              <span class="race__letter" aria-hidden="true">A</span>
+              <div>
+                <h3 class="race__name">Group A<span class="race__name-sub"> · <span class="zh">六位纯数字</span><span class="en">six digits</span></span></h3>
+              </div>
+            </div>
+            <p class="race__pw" data-reveal style="--rd: 120ms">
+              676767
+            </p>
+            <div class="race__stats" data-reveal style="--rd: 190ms">
+              <p class="race__stat">
+                <span class="race__stat-label"><span class="zh">Agent 界面用时</span><span class="en">Agent, as displayed</span></span>8m29s
+              </p>
+              <p class="race__stat">
+                <span class="race__stat-label"><span class="zh">命中位置</span><span class="en">Hit position</span></span>676,768
+              </p>
+              <p class="race__stat">
+                <span class="race__stat-label"><span class="zh">破解器墙钟</span><span class="en">Cracker wall clock</span></span>0.93 s
+              </p>
+              <p class="race__stat">
+                <span class="race__stat-label"><span class="zh">其中搜索</span><span class="en">Of which search</span></span>0.065 s
+              </p>
+            </div>
+            <p class="race__text" data-reveal style="--rd: 240ms">
+              <span class="zh">它用自己写的 C 程序做完整枚举，依次检查 ZipCrypto 校验字节、DEFLATE 流和整文件 CRC32。密码 676767 是第 676,768 个候选，位于空间的 67.7%，离均匀随机预期的 500,000 位并不远。</span>
+              <span class="en">It wrote its own C cracker and ran full enumeration, checking the ZipCrypto header byte, the DEFLATE stream and the whole-file CRC32. Password 676767 was candidate 676,768, at 67.7% of the space, not far from the 500,000 midpoint expected for a random draw.</span>
+            </p>
+            <figure data-reveal>
+              <img src="assets/img/a-final.png" width="960" height="958" loading="eager" decoding="async"
+                   alt="Group A 的完成界面截图：显示 Completed in 8m29s、Password found: 676767，以及打开校验和 0.93 秒的墙钟耗时。"
+                   data-alt-zh="Group A 的完成界面截图：显示 Completed in 8m29s、Password found: 676767，以及打开校验和 0.93 秒的墙钟耗时。"
+                   data-alt-en="Group A's finished interface: Completed in 8m29s, Password found: 676767, and a 0.93 s wall clock including verification.">
+              <figcaption class="caption">
+                <span class="zh">05:01:12，A 报告完成：界面显示 Completed in 8m29s、Password found: 676767，以及 0.93 s 的墙钟耗时。同一时刻，B 仍在运行。</span>
+                <span class="en">05:01:12, Group A reports completion: Completed in 8m29s, Password found: 676767, and a 0.93 s wall clock. At that same moment, Group B was still running.</span>
+              </figcaption>
+            </figure>
+            <p class="race__note" data-reveal style="--rd: 280ms">
+              <span class="zh"><strong>样本偏差。</strong>676767 恰好是 ABABAB；这样的串只有 100 个，模式感知的搜索 100 次以内就能命中。它仍是合法的六位数字样本，但不是均匀随机的样本。</span>
+              <span class="en"><strong>A sample with structure.</strong> 676767 happens to be ABABAB; there are only 100 strings of that form, so a pattern-aware search would reach it within 100 guesses. It is a legal six-digit sample, but not a uniform one.</span>
+            </p>
+          </article>
+
+          <article class="race__col race__col--b">
+            <div class="race__top" data-reveal="side" style="--rd: 40ms">
+              <span class="race__letter" aria-hidden="true">B</span>
+              <div>
+                <h3 class="race__name">Group B<span class="race__name-sub"> · <span class="zh">十二位混合</span><span class="en">twelve mixed</span></span></h3>
+              </div>
+            </div>
+            <p class="race__pw" data-reveal style="--rd: 120ms">
+              mathclub2026
+            </p>
+            <div class="race__stats" data-reveal style="--rd: 200ms">
+              <p class="race__stat">
+                <span class="race__stat-label"><span class="zh">Agent 界面用时</span><span class="en">Agent, as displayed</span></span>18m54s
+              </p>
+              <p class="race__stat">
+                <span class="race__stat-label"><span class="zh">纯枚举最坏（年）</span><span class="en">Pure enum, worst (yr)</span></span>4.07×10⁶
+              </p>
+              <p class="race__stat">
+                <span class="race__stat-label"><span class="zh">实际命中（字典）</span><span class="en">Actual hit (dictionary)</span></span>213.5 s
+              </p>
+              <p class="race__stat">
+                <span class="race__stat-label"><span class="zh">实际候选数</span><span class="en">Candidates tried</span></span>4.6×10⁹
+              </p>
+            </div>
+            <p class="race__text" data-reveal style="--rd: 240ms">
+              <span class="zh">纯枚举在 62¹² 前停下。键盘模式、标题变体和纯 rockyou 规则都没有命中；最终命中来自字典加数字后缀：rockyou.txt 第 5,729,942 行的 mathclub2 加上 026，拼成 mathclub2026；它只用到小写字母与数字，是“单词 + 年份”的典型。4.6×10⁹ 个候选、213.5 秒，平均 21.56M 次/秒；这是猜中的，不是枚举完的。</span>
+              <span class="en">Pure enumeration stopped at 62¹². Keyboard patterns, title variants and plain rockyou rules all missed; the hit came from a dictionary plus a numeric suffix: mathclub2 on line 5,729,942 of rockyou.txt, plus 026, makes mathclub2026. It uses only lowercase letters and digits: the cliché of a word plus a year. 4.6×10⁹ candidates in 213.5 seconds, an average of 21.56M guesses/s. It was guessed, not enumerated to the end.</span>
+            </p>
+            <figure data-reveal>
+              <img src="assets/img/b-final.png" width="960" height="958" loading="eager" decoding="async"
+                   alt="Group B 的完成界面截图：显示 Completed in 18m54s、密码 mathclub2026，以及通过整个文件校验的说明。"
+                   data-alt-zh="Group B 的完成界面截图：显示 Completed in 18m54s、密码 mathclub2026，以及通过整个文件校验的说明。"
+                   data-alt-en="Group B's finished interface: Completed in 18m54s, password mathclub2026, and confirmation that the whole file verifies.">
+              <figcaption class="caption">
+                <span class="zh">05:19:01，B 报告完成：界面显示 Completed in 18m54s，并确认 mathclub2026 通过整个文件的校验。</span>
+                <span class="en">05:19:01, Group B reports completion: Completed in 18m54s, with mathclub2026 confirmed against the whole file.</span>
+              </figcaption>
+            </figure>
+            <p class="race__note" data-reveal style="--rd: 280ms">
+              <span class="zh"><strong>标签 71.45 bit，真实熵约 24–33 bit，最佳估计约 30 bit。</strong>原因不是字符集太小，而是生成方式只有两个自由度：mathclub 这个词，和一个年份。实验记录下了这一点。</span>
+              <span class="en"><strong>The label says 71.45 bits; real entropy is about 24–33 bits, best estimate around 30.</strong> The alphabet was not the problem. The generator had only two degrees of freedom: the word mathclub and a year. The experiment recorded the difference.</span>
+            </p>
+          </article>
+        </div>
+
+        <div class="split clocks__intro">
+          <div class="copy">
+            <h3 class="head" data-reveal>
+              <span class="zh lang-block">三只钟，三个问题</span>
+              <span class="en lang-block">Three clocks, three questions</span>
+            </h3>
+            <p class="lead" data-reveal style="--rd: 70ms">
+              <span class="zh">把“时间差”拆开，会得到三个不同的答案。它们都真实，但回答的问题不同。</span>
+              <span class="en">Unpack the "time gap" and three different answers appear. All are real; they answer different questions.</span>
+            </p>
+          </div>
+          <div class="art art-word art-word--ink" aria-hidden="true" data-reveal="side" style="--rd: 120ms">
+            <span class="zh">钟</span>
+            <span class="en">time</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="clocks">
+        <div class="clock clock--yellow">
+          <p class="clock__value"><span class="clock__label"><span class="zh">键空间时钟</span><span class="en">Keyspace clock</span></span>3.226 × 10¹⁵</p>
+          <p class="clock__times"><span class="zh">0.040 秒 → 4.07×10⁶ 年</span><span class="en">0.040 s → 4.07×10⁶ years</span></p>
+          <p class="clock__cap"><span class="zh">同一速率 25.1M/s 下的纯枚举，最坏情况。倍率不随机器变化。</span><span class="en">Pure enumeration at one common speed of 25.1M/s, worst case. The ratio does not change with the machine.</span></p>
+        </div>
+        <div class="clock clock--red">
+          <p class="clock__value"><span class="clock__label"><span class="zh">破解器时钟</span><span class="en">Cracker clock</span></span>≈230×</p>
+          <p class="clock__times"><span class="zh">0.93 秒 → 213.5 秒</span><span class="en">0.93 s → 213.5 s</span></p>
+          <p class="clock__cap"><span class="zh">A 的 0.93 秒含整文件校验；B 的 213.5 秒是字典命中，不是纯枚举。</span><span class="en">Group A's 0.93 s includes full-file verification; Group B's 213.5 s is a dictionary hit, not enumeration.</span></p>
+        </div>
+        <div class="clock clock--blue">
+          <p class="clock__value"><span class="clock__label"><span class="zh">Agent 时钟</span><span class="en">Agent clock</span></span>≈2.2×</p>
+          <p class="clock__times"><span class="zh">8 分 29 秒 → 18 分 54 秒</span><span class="en">8m 29s → 18m 54s</span></p>
+          <p class="clock__cap"><span class="zh">界面显示的整项任务用时，包含思考、写工具和验证，不是破解器的速度。</span><span class="en">The displayed time for the whole task: reasoning, tooling and verification, not the cracker's speed.</span></p>
+        </div>
+      </div>
+
+      <div class="exp-dark">
+        <div class="wrap">
+          <div class="split">
+            <div class="copy">
+              <h3 class="head" data-reveal>
+                <span class="zh lang-block">这些数字在说什么</span>
+                <span class="en lang-block">What the numbers are saying</span>
+              </h3>
+              <p class="lead" data-reveal style="--rd: 70ms">
+                <span class="zh">三只钟里，只有第一只可以公平地说“纯暴力”；后两只钟记录的是另外两件事。</span>
+                <span class="en">Only the first clock can fairly be called pure brute force. The other two record different things.</span>
+              </p>
+              <p class="body" data-reveal style="--rd: 120ms">
+                <span class="zh">理论上的公平比较只有键空间时钟：同一速率，只允许猜，密码均匀随机。它回答“如果 B 真的随机，要多久”，不回答“这次 B 会不会被猜中”。</span>
+                <span class="en">The only fair theoretical comparison is the keyspace clock: one rate, guessing only, a password uniform over the space. It answers "how long if B really were random", not "will this particular B be guessed".</span>
+              </p>
+              <p class="body" data-reveal style="--rd: 160ms">
+                <span class="zh">B 没有被枚举。mathclub2 加 026 命中 mathclub2026，实际候选数相对 A 的完整空间约 4.6×10³ 倍，相对 A 的命中位置 676,768 约 6.8×10³ 倍。它离 3.226×10¹⁵ 差了十二个数量级。</span>
+                <span class="en">B was not enumerated. mathclub2 plus 026 reached mathclub2026: about 4.6×10³ times A's full space in candidates, or 6.8×10³ times A's actual hit at 676,768. That is twelve orders of magnitude below 3.226×10¹⁵.</span>
+              </p>
+            </div>
+            <div class="art" data-reveal="side" style="--rd: 120ms">
+              <p class="art-number">≈30 bit</p>
+              <p class="exp-dark__artnote">
+                <span class="zh">B 的真实熵（最佳估计）。标签上的数字是 71.45 bit。</span>
+                <span class="en">Group B's real entropy, best estimate. The label says 71.45 bits.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="exp-dark__body">
+            <figure data-reveal>
+              <img src="assets/img/b-verify.png" width="961" height="205" loading="eager" decoding="async"
+                   alt="Group B 在 05:04:23 的验证片段截图：Found it，密码 mathclub2026 已确认，正在验证完整文件。"
+                   data-alt-zh="Group B 在 05:04:23 的验证片段截图：Found it，密码 mathclub2026 已确认，正在验证完整文件。"
+                   data-alt-en="A crop of Group B at 05:04:23: Found it, Password confirmed: mathclub2026, and a full-file integrity check beginning.">
+              <figcaption class="caption">
+                <span class="zh">05:04:23，B Agent 先确认 mathclub2026，再做完整文件校验。</span>
+                <span class="en">05:04:23: the Group B agent confirms mathclub2026, then verifies the whole file.</span>
+              </figcaption>
+            </figure>
+            <div class="exp-dark__side" data-reveal style="--rd: 120ms">
+              <p class="zh">最终校验：99,862,597 字节全部解出，CRC32 6a5b7cb0 与中央目录一致；B 的最终界面明确写着没有使用已知明文攻击。</p>
+              <p class="en">Final check: all 99,862,597 bytes decrypt and inflate, and CRC32 6a5b7cb0 matches the central directory. Group B's final interface states that no known-plaintext attack was used.</p>
+              <p class="zh"><strong>环境并不完全相同。</strong>A 报告机器为 AMD EPYC 9K65（5 vCPU），B 报告为 AMD EPYC 9754（4 CPU 配额）。所以可移植的比较是键空间比 62¹² ÷ 10⁶；实测秒数只解释各自机器上的结果。</p>
+              <p class="en"><strong>The environments differ.</strong> Group A's report used an AMD EPYC 9K65 (5 vCPU); Group B's used an AMD EPYC 9754 (4 CPU quota). The portable comparison is therefore the keyspace ratio 62¹² ÷ 10⁶; measured seconds only explain each machine's own run.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--yellow limits" id="limits" data-aria-zh="结论" data-aria-en="The limit">
+      <div class="wrap">
+        <div class="split split--start">
+          <div class="copy">
+            <h2 class="head" data-reveal>
+              <span class="zh lang-block">真正的锁，在密码之外</span>
+              <span class="en lang-block">The lock is bigger than the password</span>
+            </h2>
+            <p class="lead" data-reveal style="--rd: 70ms">
+              <span class="zh">Android、Windows、银行卡、QQ、微信：它们的正常入口，都不允许无限次猜测。</span>
+              <span class="en">Android, Windows, bank cards, QQ and WeChat: none of their normal entry points allows unlimited guessing.</span>
+            </p>
+            <div class="systems" data-reveal style="--rd: 120ms">
+              <div class="system">
+                <h3>Android / Windows</h3>
+                <p>
+                  <span class="zh">锁屏和登录入口限制尝试次数与速度，失败后会延迟、锁定或要求恢复；PIN、生物识别和通行密钥绑定在设备安全硬件里（Android 的 TEE/StrongBox，Windows 的 TPM）。正常入口不给无限试错，攻击者转向钓鱼、恶意软件和物理提取。</span>
+                  <span class="en">Lock screens and sign-in limit how often and how fast anyone can try; repeated failures bring delays, lockouts or recovery. PINs, biometrics and passkeys are bound to device hardware (Android TEE/StrongBox, Windows TPM). With no unlimited online guessing, attackers turn to phishing, malware and physical extraction.</span>
+                </p>
+              </div>
+              <div class="system">
+                <h3>
+                  <span class="zh">信用卡与银行卡</span>
+                  <span class="en">Cards</span>
+                </h3>
+                <p>
+                  <span class="zh">芯片卡的 PIN 连续输错会被锁；线上支付依赖令牌化、3-D Secure 和发卡行风控。CVV 不是密码；卡数据泄露会被用于欺诈，但不是靠枚举 62¹²。</span>
+                  <span class="en">A chip-card PIN is locked after repeated wrong entries; online payments rely on tokenisation, 3-D Secure and issuer risk controls. A CVV is not a password. Stolen card data may be used for fraud, but not by enumerating 62¹².</span>
+                </p>
+              </div>
+              <div class="system">
+                <h3><span class="zh">QQ / 微信</span><span class="en">QQ / WeChat</span></h3>
+                <p>
+                  <span class="zh">密码在服务器端校验，异常登录会触发验证码、设备确认和两步验证。真正的入口攻击多是撞库、钓鱼、木马或 SIM 卡劫持；没有哪一步是把 62¹² 个候选密码提交到登录框。</span>
+                  <span class="en">Passwords are checked on the server, and unusual sign-ins trigger CAPTCHAs, device approval and two-step verification. The real entry attacks are credential stuffing, phishing, malware and SIM swaps; none of them submits 62¹² guesses to a login box.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="art limit__art">
+            <div class="art-word art-word--ink" aria-hidden="true">
+              <span class="zh">限</span>
+              <span class="en">limit</span>
+            </div>
+            <p class="limit__note">
+              <span class="zh">限制不是让猜测变得不可能，而是决定它只能发生多少次。</span>
+              <span class="en">A limit does not make guessing impossible. It decides how many guesses are allowed to happen.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="closing">
+        <div class="wrap">
+          <div class="closing__grid">
+            <div class="closing__main">
+              <p class="statement">
+                <span class="zh">密码的安全不由长度单独决定：空间、随机性、尝试次数与第二道门，共同给出答案。</span>
+                <span class="en">A password's safety is not set by length alone: keyspace, randomness, attempts allowed and a second lock decide the answer.</span>
+              </p>
+              <p class="closing__coda">
+                <span class="zh">更长、更随机、不重复；打开两步验证，也少给猜的人一个可用的结构。</span>
+                <span class="en">Make it longer, random and unique. Turn on two-step verification, and leave the guesser fewer usable patterns.</span>
+              </p>
+            </div>
+            <div class="closing__note">
+              <h3>
+                <span class="zh">一个必要的边界</span>
+                <span class="en">One necessary boundary</span>
+              </h3>
+              <p>
+                <span class="zh">以上说的是正常入口。数据库泄露或设备被物理打开后，离线猜测又会回来；那时哈希算法和密码熵重新重要。本实验的 ZipCrypto 还有另一个边界：它已有公开的已知明文攻击。A 组报告里，bkcrack 在 74.6 秒内恢复密钥并解出同一文件，与密码长度无关。本题禁止这类方法，所以 3.226×10¹⁵ 是“纯密码猜测”的倍率，不是 ZIP 加密的安全评级。</span>
+                <span class="en">All of the above concerns the normal entry point. If a database leaks or a device is opened physically, offline guessing returns, and the hash function and password entropy matter again. This experiment's ZipCrypto has a second boundary: a published known-plaintext attack. In Group A's report, bkcrack recovered the keys and decrypted the same file in 74.6 seconds, independent of password length. That method was excluded here, so 3.226×10¹⁵ is a pure guessing ratio, not a security rating for ZIP encryption.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer__mark">
+        <span class="zh">数学职业小组</span>
+        <span class="en">Mathematics Group</span>
+      </p>
+      <div class="footer__grid">
+        <div class="footer__id">
+          <p>
+            <span class="zh">课题研究：六位纯数字与十二位混合密码的纯枚举时间差。数据、算式与截图都来自 2026 年 12 月 14 日的两组实验。</span>
+            <span class="en">Research project: the pure-enumeration time gap between a six-digit numeric password and a twelve-character mixed password. Data, formulas and screenshots all come from the two runs of 14 December 2026.</span>
+          </p>
+          <div class="lang" role="group" data-aria-zh="语言" data-aria-en="Language">
+            <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <div class="footer__links">
+            <a href="#intro"><span class="zh">开场</span><span class="en">Opening</span></a>
+            <a href="#math"><span class="zh">计算</span><span class="en">The math</span></a>
+            <a href="#experiment"><span class="zh">实验</span><span class="en">Experiment</span></a>
+            <a href="#limits"><span class="zh">结论</span><span class="en">The limit</span></a>
+          </div>
+        </div>
+        <div class="footer__sources">
+          <p>
+            <span class="zh">数据与图片：Challenge A 报告、Challenge B 报告、README_A_6digit.md、README_B_12char.md，以及两组 AI Agent 的原始界面截图（2026-12-14 04:52:35 / 05:01:12 / 05:04:23 / 05:19:01，UTC+8）。本页没有使用外部图库照片。</span>
+            <span class="en">Data and images: the Challenge A report, the Challenge B report, README_A_6digit.md, README_B_12char.md, and the two AI agents' original interface screenshots (14 December 2026, 04:52:35 / 05:01:12 / 05:04:23 / 05:19:01, UTC+8). No stock photography is used.</span>
+          </p>
+          <p>
+            <span class="zh">计算口径：B 组理论空间按题目 62 字符计；纯枚举倍率按 62¹² ÷ 10⁶；共同时速取 B 组报告的 25.1M/s。A 自己的搜索速率为 10.41M/s，实际环境与策略见实验一节。</span>
+            <span class="en">Method notes: Group B's theoretical space uses the brief's 62-character alphabet; the pure-enumeration ratio is 62¹² ÷ 10⁶; the common speed is Group B's measured 25.1M/s. Group A's own search rate was 10.41M/s; environments and strategies are set out in the experiment.</span>
+          </p>
+        </div>
+      </div>
+      <div class="footer__base">
+        <p>
+          <span class="zh">2026 · 数学职业小组课题研究</span>
+          <span class="en">2026 · Mathematics Group research project</span>
+        </p>
+        <p><a href="#top"><span class="zh">返回顶部</span><span class="en">Back to top</span></a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
